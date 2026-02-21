@@ -1,0 +1,29 @@
+CREATE DATABASE IF NOT EXISTS confeitaria ;
+USE confeitaria;
+
+
+CREATE TABLE IF NOT EXISTS bolos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    descricao TEXT,
+    preco_fatia DECIMAL(10, 2),
+    preco_medio DECIMAL(10, 2),
+    preco_grande DECIMAL(10, 2),
+    imagem VARCHAR(255),
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+CREATE TABLE IF NOT EXISTS administradores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(50) UNIQUE NOT NULL,
+    senha VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE
+);
+
+-- Adicionar um usuário administrador inicial (ALTERE 'admin' e 'sua_senha'!)
+INSERT INTO administradores (usuario, senha, email) VALUES ('admin', '$2y$10$SEU_HASH_AQUI', 'seu_email@exemplo.com');
+
+
+INSERT INTO administradores (usuario, senha, email) VALUES ('teste', '$2y$10$32.0C24w7go2KLheD01sZefwDdAhcZXGd0Du6lw5gUhKx6Esz8RT.', 'leandrolpsdddcarvalho@gmail.com');
